@@ -197,7 +197,10 @@ window.SITE = {
       url: "https://geupji.vercel.app",
       repo: "https://github.com/skyang9838-hue/geupji",
       meta: "geupji.vercel.app",
-      img: null
+      img: "assets/geupji.webp",
+      imgW: 1280,
+      imgH: 800,
+      alt: "급지.gg 첫 화면. 대장아파트 티어 제목과 챌린저 단지 순위·실거래 대표가"
     }
   ],
 
