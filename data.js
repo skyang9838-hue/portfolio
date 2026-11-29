@@ -22,7 +22,7 @@
   메모: 디노는 미완성이라 앱 링크(url)를 내림 (2026-11-12). 위촉·연구회(role)는 화면에서 뺐고 데이터만 남김.
 */
 window.SITE = {
-  asOf: "2026-11-24",
+  asOf: "2026-11-29",
 
   sns: [
     {"id":"threads","name":"Threads","handle":"@yang.__.98","url":"https://www.threads.com/@yang.__.98","desc":"AI로 수업 도구를 만들고 나누는 이야기"}
@@ -120,11 +120,12 @@ window.SITE = {
       id: "kkokko",
       name: "꼬꼬의 첫 출근",
       sub: "서·논술형 평가 3D 게임",
-      state: "wip",
+      state: "live",
       desc: "6학년 사회 「우리나라 시장경제의 특징」 서·논술형 평가를, 라면 공장에 첫 출근한 꼬꼬의 하루 속에서 수행한다. 교사 화면에서 답을 판정한다.",
       tags: ["Three.js","Google Apps Script"],
-      url: "https://github.com/skyang9838-hue/sahoe-seonsul",
-      meta: "코드 보기 · github.com/skyang9838-hue/sahoe-seonsul",
+      url: "https://is.gd/kkokko",
+      repo: "https://github.com/skyang9838-hue/sahoe-seonsul",
+      meta: "is.gd/kkokko",
       img: "assets/kkokko.webp",
       imgW: 1280,
       imgH: 800,
@@ -190,11 +191,12 @@ window.SITE = {
     {
       id: "geupji",
       name: "급지.gg",
-      state: "wip",
+      state: "live",
       desc: "수도권 대장아파트 티어. 국토교통부 실거래가로 지역 대장 단지 순위를 매기는 \"아파트판 op.gg\".",
       tags: ["Next.js","Prisma","Postgres"],
-      url: "https://github.com/skyang9838-hue/geupji",
-      meta: "코드 보기 · github.com/skyang9838-hue/geupji",
+      url: "https://geupji.vercel.app",
+      repo: "https://github.com/skyang9838-hue/geupji",
+      meta: "geupji.vercel.app",
       img: null
     }
   ],
@@ -245,6 +247,6 @@ window.SITE = {
     {"type":"training","date":"2026-07-02","label":"2026.07.02","title":"진로 연수 「선호미래」","org":"인천광역시교육청AI융합교육원","role":"2시간","status":""},
     {"type":"training","date":"2026-07-29","label":"2026.07.29 – 09.19","title":"초등 학생평가 전문가 양성 직무연수 (기본과정)","org":"인천광역시교육청 초등교육과","role":"30차시","status":""},
     {"type":"training","date":"2026-11-07","label":"2026.11.07","title":"제2회 ACE 러닝페스티벌 「AI와 교육, 실전 수업 사례 나눔」","org":"ACE연구회","role":"","status":""},
-    {"type":"training","date":"2026-11-19","label":"2026.11.19","title":"찾아가는 과학발명교실연수 「디지털 도구 활용 메이커 발명 연수」","org":"인천광역시교육청 융합인재교육과 · 발명교육지원단","role":"","status":"예정"}
+    {"type":"training","date":"2026-11-19","label":"2026.11.19","title":"찾아가는 과학발명교실연수 「디지털 도구 활용 메이커 발명 연수」","org":"인천광역시교육청 융합인재교육과 · 발명교육지원단","role":"","status":""}
   ]
 };
