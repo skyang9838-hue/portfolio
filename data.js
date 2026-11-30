@@ -124,7 +124,7 @@ window.SITE = {
     },
     {
       id: "kkokko",
-      cat: "game",
+      cat: "class",
       name: "꼬꼬의 첫 출근",
       sub: "서·논술형 평가 3D 게임",
       state: "live",
