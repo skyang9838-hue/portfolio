@@ -417,6 +417,8 @@ a:hover .arrow:only-child, .section__aside:hover .arrow { transform: translateX(
 .app__award svg { flex: none; width: 14px; height: 14px; margin-top: 3px; }
 .app--static { cursor: default; }
 .work-tabs { margin-bottom: 24px; }
+/* 분류 칩 6개는 폰에서도 다 보이게 줄바꿈 (가로 밀기 X) */
+@media (max-width: 759px) { .chips.work-tabs { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; -webkit-mask-image: none; mask-image: none; } }
 .anchor { display: block; position: relative; top: -80px; visibility: hidden; }
 a.highlight { text-decoration: none; transition: background .15s; }
 a.highlight:hover { filter: brightness(1.08); }

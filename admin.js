@@ -275,12 +275,16 @@
 
   /* ───── 웹앱 고치기 ───── */
   var STATES = [['live', '공개 중'], ['wip', '개발 중'], ['hidden', '숨김 (비공개)']];
+  var CATS = [['class', '수업'], ['tool', '도구'], ['game', '게임'], ['etc', '기타']];
   function appDlg(a) {
     var cur = a.hidden ? 'hidden' : a.state === 'live' ? 'live' : 'wip';
     openDlg(
       '<h3>웹앱 · ' + esc(a.name) + '</h3>' +
       '<div><div class="adm-help" style="margin-bottom:6px">보이기</div><div class="adm-seg" role="group" aria-label="보이기">' +
         STATES.map(function (s) { return '<button type="button" data-st="' + s[0] + '" aria-pressed="' + (s[0] === cur) + '">' + s[1] + '</button>'; }).join('') +
+      '</div></div>' +
+      '<div><div class="adm-help" style="margin-bottom:6px">분류</div><div class="adm-seg" role="group" aria-label="분류">' +
+        CATS.map(function (c) { return '<button type="button" data-cat="' + c[0] + '" aria-pressed="' + (c[0] === (a.cat || 'etc')) + '">' + c[1] + '</button>'; }).join('') +
       '</div></div>' +
       '<label class="adm-check"><input type="checkbox" name="featured"' + (a.featured ? ' checked' : '') + '> 대표작 (맨 위 큰 카드, 하나만)</label>' +
       '<div class="adm-row">' + field('이름', 'name', a.name) + field('부제', 'sub', a.sub || '') + '</div>' +
@@ -297,6 +301,13 @@
             form.querySelectorAll('[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
           };
         });
+        var cat = a.cat || 'etc';
+        form.querySelectorAll('[data-cat]').forEach(function (b) {
+          b.onclick = function () {
+            cat = b.getAttribute('data-cat');
+            form.querySelectorAll('[data-cat]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          };
+        });
         $('adm-cancel').onclick = closeDlg;
         form.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -304,6 +315,7 @@
           if (!v('name')) { form.name.focus(); return; }
           if (st === 'hidden') a.hidden = true;
           else { delete a.hidden; a.state = st; }
+          a.cat = cat;
           a.name = v('name');
           setOpt(a, 'sub', v('sub'));
           a.desc = v('desc');

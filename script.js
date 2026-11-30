@@ -82,7 +82,7 @@
       ? '<span class="badge"><span class="dot dot--ok"></span>공개 중</span>'
       : '<span class="badge"><span class="dot dot--wip"></span>개발 중</span>');
   }
-  function appAttrs(a) { return ' data-app="' + esc(a.id) + '"' + (a.hidden ? ' data-hidden' : ''); }
+  function appAttrs(a) { return ' data-app="' + esc(a.id) + '" data-cat="' + esc(a.cat || 'etc') + '"' + (a.hidden ? ' data-hidden' : ''); }
   function shot(a, eager) {
     var inner = a.img
       ? '<img class="shot__img" src="' + a.img + '" width="' + a.imgW + '" height="' + a.imgH + '" alt="' + esc(a.alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">'
@@ -133,19 +133,35 @@
   }
   renderApps();
 
-  /* ───── 웹앱 / 강의자료 고르기 ───── */
+  /* ───── 분류 고르기: 전체·수업·도구·게임은 웹앱, 연수는 강의자료 (2026-11-30 사용자) ───── */
   var workTabs = Array.prototype.slice.call(document.querySelectorAll('[data-work]'));
+  var curWork = 'all';
+  var WORKS = { all: 1, class: 1, tool: 1, game: 1, materials: 1, etc: 1 };
   function setWork(k) {
-    if (k !== 'materials') k = 'apps';
+    if (!WORKS[k]) k = 'all';
+    curWork = k;
+    var mat = k === 'materials';
     workTabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-work') === k)); });
-    document.getElementById('apps-list').hidden = k !== 'apps';
-    document.getElementById('materials-list').hidden = k !== 'materials';
-    var gh = document.getElementById('gh-link'); if (gh) gh.hidden = k !== 'apps';
+    var al = document.getElementById('apps-list');
+    al.hidden = mat;
+    document.getElementById('materials-list').hidden = !mat;
+    Array.prototype.forEach.call(al.children, function (li) { li.hidden = k !== 'all' && li.getAttribute('data-cat') !== k; });
+    var gh = document.getElementById('gh-link'); if (gh) gh.hidden = mat;
+  }
+  function countWorks() {
+    var shown = S.apps.filter(function (a) { return ADMIN || !a.hidden; });
+    var mats = (S.materials || []).filter(function (m) { return ADMIN || !m.hidden; });
+    workTabs.forEach(function (b) {
+      var k = b.getAttribute('data-work');
+      var n = k === 'materials' ? mats.length : k === 'all' ? shown.length : shown.filter(function (a) { return (a.cat || 'etc') === k; }).length;
+      b.hidden = n === 0 && k !== 'all';
+    });
   }
   workTabs.forEach(function (b) { b.addEventListener('click', function () { setWork(b.getAttribute('data-work')); }); });
   Array.prototype.forEach.call(document.querySelectorAll('a[href="#apps"], a[href="#materials"]'), function (a) {
-    a.addEventListener('click', function () { setWork(a.getAttribute('href') === '#materials' ? 'materials' : 'apps'); });
+    a.addEventListener('click', function () { setWork(a.getAttribute('href') === '#materials' ? 'materials' : 'all'); });
   });
+  countWorks();
   if (location.hash === '#materials') setWork('materials');
 
   /* ───── 대표 수상 ───── */
@@ -313,7 +329,7 @@
     admin: ADMIN,
     site: function () { return S; },
     setSite: function (n) { S = n; window.SITE = n; this.refresh(); },
-    refresh: function () { computeVisible(); renderApps(); renderHighlight(); render(curFilter); },
+    refresh: function () { computeVisible(); renderApps(); countWorks(); setWork(curWork); renderHighlight(); render(curFilter); },
     filter: function () { return curFilter; }
   };
   if (ADMIN) {

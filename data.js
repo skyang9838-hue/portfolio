@@ -31,6 +31,7 @@ window.SITE = {
   apps: [
     {
       id: "dino",
+      cat: "class",
       name: "디노 글쓰기 코치",
       nameEn: "DINO",
       state: "wip",
@@ -47,6 +48,7 @@ window.SITE = {
     },
     {
       id: "climate",
+      cat: "class",
       name: "기후 탐사대",
       sub: "서·논술형 평가 웹앱",
       state: "live",
@@ -62,6 +64,7 @@ window.SITE = {
     },
     {
       id: "tqqq",
+      cat: "etc",
       name: "TQQQ 시뮬레이터",
       sub: "레버리지의 대가",
       state: "live",
@@ -76,6 +79,7 @@ window.SITE = {
     },
     {
       id: "castle-territory",
+      cat: "game",
       name: "성 쌓기 땅따먹기",
       state: "live",
       desc: "영토 따먹기 보드게임을 연습해 보는 비공식 연습판.",
@@ -90,6 +94,7 @@ window.SITE = {
     },
     {
       id: "class-soccer",
+      cat: "game",
       name: "교실 축구",
       state: "wip",
       desc: "반 아이들이 각자 노트북으로 접속해 다 같이 뛰는 도트 축구.",
@@ -104,6 +109,7 @@ window.SITE = {
     },
     {
       id: "class-vote",
+      cat: "tool",
       name: "우리 반 투표",
       state: "wip",
       desc: "아이들이 번호로 들어와 라운드마다 후보를 줄여 가며 고르는 반 투표. 교사 화면에서 라운드를 열고 닫고, 표 수와 번호별 선택을 보거나 숨긴다. 1등은 교사가 열어 줄 때 발표된다.",
@@ -118,6 +124,7 @@ window.SITE = {
     },
     {
       id: "kkokko",
+      cat: "game",
       name: "꼬꼬의 첫 출근",
       sub: "서·논술형 평가 3D 게임",
       state: "live",
@@ -133,6 +140,7 @@ window.SITE = {
     },
     {
       id: "ai-trace",
+      cat: "class",
       name: "AI TRACE",
       sub: "디지털 수사 기록 · CASE #01",
       state: "live",
@@ -149,6 +157,7 @@ window.SITE = {
     },
     {
       id: "invention-dice",
+      cat: "class",
       name: "발명 주사위",
       state: "live",
       desc: "물건과 발명 기법을 무작위로 뽑아 발명 아이디어를 떠올리게 하는 주사위.",
@@ -163,6 +172,7 @@ window.SITE = {
     },
     {
       id: "pyeongeo-helper",
+      cat: "tool",
       name: "성적 평어 도우미",
       sub: "6학년 2학기",
       state: "wip",
@@ -177,6 +187,7 @@ window.SITE = {
     },
     {
       id: "bubble-draw",
+      cat: "tool",
       name: "물방울 뽑기",
       state: "live",
       desc: "두구두구 소리와 함께 물방울이 터지며 이름이 나오는 발표자 뽑기, 그리고 남녀 수를 맞춰 2~6팀으로 나누는 팀 가르기. 화면에 인원수가 보이지 않고, 교사 화면에서 학생마다 빼거나 먼저 뽑히게 정할 수 있다. 명단은 그 컴퓨터에만 저장된다.",
@@ -190,6 +201,7 @@ window.SITE = {
     },
     {
       id: "geupji",
+      cat: "etc",
       name: "급지.gg",
       state: "live",
       desc: "수도권 대장아파트 티어. 국토교통부 실거래가로 지역 대장 단지 순위를 매기는 \"아파트판 op.gg\".",
