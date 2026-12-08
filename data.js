@@ -216,6 +216,13 @@ window.SITE = {
     }
   ],
 
+  // 글·흐름: 레포트·과정 정리 페이지. 카드 = 캡처 + 누르면 원본 (2026-12-08 사용자)
+  writings: [
+    {"id":"btc-drop","kind":"레포트","date":"2026-12-08","label":"2026.12.08","title":"비트코인 12월 첫 주 하락 이유","desc":"닷새 만에 25% 빠진 비트코인. 양자컴퓨터·리만가설 소문과 실제 원인을 기사·공식 발표 10여 개로 가렸다.","url":"https://btc-drop-261208.netlify.app","meta":"btc-drop-261208.netlify.app","img":"assets/writing-btc-drop.webp","imgW":1280,"imgH":800,"alt":"비트코인 하락 이유 레포트 첫 화면. 큰 제목과 왼쪽 목차, 한 줄 요약 상자"},
+    {"id":"taleb-study","kind":"레포트","date":"2026-12-08","label":"2026.12.08","title":"탈레브 공부","desc":"나심 탈레브의 다섯 권(인세르토)을 여섯 편으로 쉽게 풀었다. 쇼츠로 본 내용을 다시 짚고 못 넣은 이야기를 더했다.","url":"https://taleb-study-261208.netlify.app","meta":"taleb-study-261208.netlify.app","img":"assets/writing-taleb-study.webp","imgW":1280,"imgH":800,"alt":"탈레브 공부 목차 화면. 여섯 편의 책 제목과 한 줄 설명 표"},
+    {"id":"shortform-flow","kind":"제작 흐름","date":"2026-11-30","label":"2026.11.30","title":"숏폼 제작 흐름","desc":"연수 공모 영상(2분 52초)을 공문 찾기부터 제출까지 10단계로 정리했다. 단계마다 내가 한 일과 AI가 한 일을 나눴다.","url":"https://shortform-flow-14187.netlify.app","meta":"shortform-flow-14187.netlify.app","img":"assets/writing-shortform-flow.webp","imgW":1280,"imgH":800,"alt":"숏폼 제작 흐름 첫 화면. 10단계 표시줄과 완성 영상 화면"}
+  ],
+
   materials: [
     {"id":"talk-1118","date":"2026-11-18","label":"2026.11.18","title":"디지털과 연계한 발명 수업","org":"학교로 찾아가는 과학발명교실연수 · 인천효성초","img":"assets/talk-1118.webp","imgW":1280,"imgH":720,"alt":"디지털과 연계한 발명 수업 표지. 전구 그림"},
     {"id":"talk-1103","date":"2026-11-03","label":"2026.07 – 11 · 2회","title":"고민을 담은 솔직한 공개수업 이야기","org":"북부 수업나눔교사(5기) 수업 성찰 나눔 연수 (상·하반기)","img":"assets/talk-1103.webp","imgW":1280,"imgH":720,"alt":"하반기 수업 성찰 나눔 표지. 11.03이 적힌 민트색 원"},
