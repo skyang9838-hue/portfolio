@@ -119,19 +119,6 @@
       '</div></a></li>';
   }).join('');
 
-  // 글·흐름: 캡처 + 누르면 원본
-  var wl = document.getElementById('writing-list');
-  if (wl) wl.innerHTML = (S.writings || []).filter(function (w) { return ADMIN || !w.hidden; }).map(function (w) {
-    return '<li><a class="app" href="' + esc(w.url) + '" target="_blank" rel="noopener">' +
-      '<div class="shot"><div class="shot__bar" aria-hidden="true"></div><img class="shot__img" src="' + w.img + '" width="' + w.imgW + '" height="' + w.imgH + '" alt="' + esc(w.alt) + '" loading="lazy" decoding="async"></div>' +
-      '<div class="app__body">' +
-        '<div class="badges"><span class="badge">' + esc(w.kind) + '</span></div>' +
-        '<h4 class="app__name">' + esc(w.title) + '</h4>' +
-        '<p class="app__desc">' + esc(w.desc) + '</p>' +
-        '<p class="app__meta"><time datetime="' + w.date + '">' + esc(w.label) + '</time><span class="arrow" aria-hidden="true">↗</span></p>' +
-      '</div></a></li>';
-  }).join('');
-
   // 강의자료: 표지만 (링크 없음)
   var ml = document.getElementById('materials-list');
   if (ml) ml.innerHTML = (S.materials || []).filter(function (m) { return ADMIN || !m.hidden; }).map(function (m) {
@@ -149,26 +136,24 @@
   /* ───── 분류 고르기: 전체·수업·도구·게임은 웹앱, 연수는 강의자료 (2026-11-30 사용자) ───── */
   var workTabs = Array.prototype.slice.call(document.querySelectorAll('[data-work]'));
   var curWork = 'class';
-  var WORKS = { class: 1, tool: 1, game: 1, materials: 1, writing: 1, etc: 1 };  // 전체 칩은 뺌, 수업이 처음 (2026-11-30 사용자)
+  var WORKS = { class: 1, tool: 1, game: 1, materials: 1, etc: 1 };  // 전체 칩은 뺌, 수업이 처음 (2026-11-30 사용자)
   function setWork(k) {
     if (!WORKS[k]) k = 'class';
     curWork = k;
-    var mat = k === 'materials', wri = k === 'writing';
+    var mat = k === 'materials';
     workTabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-work') === k)); });
     var al = document.getElementById('apps-list');
-    al.hidden = mat || wri;
+    al.hidden = mat;
     document.getElementById('materials-list').hidden = !mat;
-    var wlist = document.getElementById('writing-list'); if (wlist) wlist.hidden = !wri;
     Array.prototype.forEach.call(al.children, function (li) { li.hidden = li.getAttribute('data-cat') !== k; });
-    var gh = document.getElementById('gh-link'); if (gh) gh.hidden = mat || wri;
+    var gh = document.getElementById('gh-link'); if (gh) gh.hidden = mat;
   }
   function countWorks() {
     var shown = S.apps.filter(function (a) { return ADMIN || !a.hidden; });
     var mats = (S.materials || []).filter(function (m) { return ADMIN || !m.hidden; });
-    var wris = (S.writings || []).filter(function (w) { return ADMIN || !w.hidden; });
     workTabs.forEach(function (b) {
       var k = b.getAttribute('data-work');
-      var n = k === 'materials' ? mats.length : k === 'writing' ? wris.length : shown.filter(function (a) { return (a.cat || 'etc') === k; }).length;
+      var n = k === 'materials' ? mats.length : shown.filter(function (a) { return (a.cat || 'etc') === k; }).length;
       b.hidden = n === 0;
     });
   }
