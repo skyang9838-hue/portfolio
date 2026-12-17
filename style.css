@@ -398,8 +398,8 @@ a:hover .arrow:only-child, .section__aside:hover .arrow { transform: translateX(
 .app:focus-visible { outline-offset: 3px; border-radius: 16px; }
 
 @media (hover: hover) {
-  .app:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-  .app:hover .shot__img, .feature__media a:hover .shot__img { transform: scale(1.02); }
+  .app:not(.app--static):hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .app:not(.app--static):hover .shot__img, .feature__media a:hover .shot__img { transform: scale(1.02); }
   .app:hover .arrow { transform: translate(2px, -2px); }
 }
 

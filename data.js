@@ -42,9 +42,9 @@ window.SITE = {
       url: null,
       repo: "https://github.com/skyang9838-hue/dino-writing-coach",
       img: "assets/dino.webp",
-      imgW: 1320,
-      imgH: 825,
-      alt: "디노 글쓰기 코치가 학생 글에 준 피드백 화면. 좋은 점 한 가지와 수정 미션 두 가지"
+      imgW: 1280,
+      imgH: 800,
+      alt: "디노 글쓰기 코치 학생 화면. 왼쪽에 쓴 글(296자, 준비 완료), 오른쪽에 디노의 피드백 칸"
     },
     {
       id: "climate",
@@ -61,7 +61,7 @@ window.SITE = {
       img: "assets/climate.webp",
       imgW: 1280,
       imgH: 800,
-      alt: "기후 탐사대 첫 화면. 열대·온대·한대 풍경 앞의 기후 정령들과 반·번호 입력칸"
+      alt: "기후 탐사대 탐험 장면. 열대 숲에서 탐사대원이 숲의 정령 무이를 만나고 아래에 대사창"
     },
     {
       id: "tqqq",
@@ -137,7 +137,7 @@ window.SITE = {
       img: "assets/kkokko.webp",
       imgW: 1280,
       imgH: 800,
-      alt: "꼬꼬의 첫 출근 시작 포스터. 라면 공장 앞에 선 꼬꼬와 동물 친구들"
+      alt: "꼬꼬의 첫 출근 3D 꼬꼬네 마을. 맨 위에 평가 경고 띠, 집 앞의 꼬꼬와 엄마 닭"
     },
     {
       id: "ai-trace",
@@ -179,8 +179,7 @@ window.SITE = {
       state: "wip",
       desc: "성취기준마다 ◎○△를 누르면 교과 평어 문장을 만들어 준다. 학생 이름은 받지 않는다.",
       tags: ["HTML","GitHub Pages"],
-      url: "https://skyang9838-hue.github.io/pyeongeo-helper/",
-      meta: "github.io/pyeongeo-helper",
+      url: null,
       img: "assets/pyeongeo-helper.webp",
       imgW: 1280,
       imgH: 800,
@@ -240,7 +239,6 @@ window.SITE = {
 
   materials: [
     {"id":"talk-1216","date":"2026-12-16","label":"2026.12.16","title":"클로드코드 시작하기","org":"교간형 전문적학습공동체 연합학술제 (Deep Vibe)","img":"assets/talk-1216.webp","imgW":1280,"imgH":800,"alt":"오늘 실습 다섯 단계. 데스크톱 앱·터미널·만들기·깃허브·배포"},
-    {"id":"talk-1214","date":"2026-12-14","label":"2026.12.14","title":"선생님 업무에 바로 쓰는 AI 에이전트","org":"AI·융합교육 교사연구회 (인공지능로봇교육연구회) 회원교사 역량강화 연수","img":"assets/talk-1214.webp","imgW":1280,"imgH":800,"alt":"에이전트는 파일을 만진다. \"양식에 맞춰 보고서 써 줘\" 한마디 전후로 폴더에 보고서 파일이 생긴 모습"},
     {"id":"talk-1118","date":"2026-11-18","label":"2026.11.18","title":"디지털과 연계한 발명 수업","org":"학교로 찾아가는 과학발명교실연수 · 인천효성초","img":"assets/talk-1118.webp","imgW":1280,"imgH":800,"alt":"패들렛 공유 장면. 학생들이 캔바 AI로 만든 컵 광고 19장"},
     {"id":"talk-1103","date":"2026-11-03","label":"2026.07 – 11 · 2회","title":"고민을 담은 솔직한 공개수업 이야기","org":"북부 수업나눔교사(5기) 수업 성찰 나눔 연수 (상·하반기)","img":"assets/talk-1103.webp","imgW":1280,"imgH":800,"alt":"배리어프리 여행 설계 프로젝트 활동지. 파리 여행 코스와 휠체어 탄 친구 민우"},
     {"id":"talk-1029","date":"2026-10-29","label":"2026.10.29","title":"생성형 AI를 활용한 교육 자료 개발","org":"2026 국어 연합학술제","img":"assets/talk-1029.webp","imgW":1280,"imgH":800,"alt":"이야기·게임화 장면. 기후 탐사대 웹앱의 숲 배경 이야기 화면과 캐릭터"},
@@ -258,7 +256,6 @@ window.SITE = {
     {"type":"talk","group":"북부 수업나눔교사(5기) 수업 성찰 나눔 연수","date":"2026-11-03","label":"2026.11.03","title":"북부 수업나눔교사(5기) 하반기 수업 성찰 나눔 연수","note":"하반기","org":"북부교육지원청","role":"강사","status":""},
     {"type":"talk","date":"2026-11-04","label":"2026.11.04","title":"읽걷쓰AI 리더십 실천 워크숍 (관리자 대상) 「코딩없이 말로 만드는 학교 업무 도구 1」","org":"인천광역시교육청 융합인재교육과","role":"보조강사","status":""},
     {"type":"talk","date":"2026-11-18","label":"2026.11.18","title":"학교로 찾아가는 과학발명교실연수 「디지털과 연계한 발명 수업」 (인천효성초)","org":"인천광역시교육청 융합인재교육과 · 발명교육지원단","role":"강사","status":""},
-    {"type":"talk","date":"2026-12-14","label":"2026.12.14","title":"AI·융합교육 교사연구회(인공지능로봇교육연구회) 회원교사 역량강화 연수 「선생님 업무에 바로 쓰는 AI 에이전트」","org":"인공지능로봇교육연구회 · 인천석남초","role":"강사","status":""},
     {"type":"talk","date":"2026-12-16","label":"2026.12.16","title":"교간형 전문적학습공동체 연합학술제(Deep Vibe) 연수 「클로드코드 시작하기」","org":"Deep Vibe · 인천진산초","role":"강사","status":""},
     {"type":"role","date":"2026-09-01","label":"2026.09 –","title":"KERIS 인공지능 융합 연구회 「얼죽아」 — 6차시 수업 자료 개발","org":"한국교육학술정보원(KERIS)","role":"연구원","status":""},
     {"type":"role","date":"2025-07-01","label":"2025 하반기","title":"인천아이샘 튜터링","org":"인천광역시교육청","role":"지도교사","status":""},

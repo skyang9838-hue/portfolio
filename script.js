@@ -106,7 +106,8 @@
           '<p class="app__meta"><span>' + esc(a.meta) + '</span><span class="arrow" aria-hidden="true">↗</span></p></div>' +
         '</div></a></li>';
     }
-    return '<li' + appAttrs(a) + '><a class="app" href="' + esc(a.url || a.repo || '#') + '" target="_blank" rel="noopener">' +
+    var href = a.url || a.repo;  // 링크가 없으면 누를 수 없는 카드 (평어 도우미·카페 등)
+    return '<li' + appAttrs(a) + '>' + (href ? '<a class="app" href="' + esc(href) + '" target="_blank" rel="noopener">' : '<div class="app app--static">') +
       shot(a, false) +
       '<div class="app__body">' +
         '<div class="badges">' + stateBadge(a) + '</div>' +
@@ -115,8 +116,8 @@
         (a.award ? '<p class="app__award">' + AWARD_ICON + '<span>' + esc(a.award) + (a.awardDate ? ' · ' + esc(a.awardDate) : '') + '</span></p>' : '') +
         '<ul class="tags" role="list" aria-label="기술">' + a.tags.slice(0, 3).map(function (t) { return '<li class="tag">' + esc(t) + '</li>'; }).join('') + '</ul>' +
         (a.linked ? '<p class="app__linked">' + esc(a.linked) + '</p>' : '') +
-        '<p class="app__meta"><span>' + esc(a.meta || (a.repo ? '코드 보기' : '')) + '</span><span class="arrow" aria-hidden="true">↗</span></p>' +
-      '</div></a></li>';
+        (href ? '<p class="app__meta"><span>' + esc(a.meta || (a.repo ? '코드 보기' : '')) + '</span><span class="arrow" aria-hidden="true">↗</span></p>' : '') +
+      '</div>' + (href ? '</a>' : '</div>') + '</li>';
   }).join('');
 
   // 글·흐름: 캡처 + 누르면 원본
